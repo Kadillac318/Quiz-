@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AFD Policy Quiz</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#f3f4f6;color:#1f2937;margin:0}
+main{max-width:600px;margin:auto;padding:20px}
+h1{color:#a61b1b;font-size:1.6rem}
+label{display:block;margin:16px 0 6px;font-weight:600}
+select,button{width:100%;box-sizing:border-box;font:inherit;padding:14px;border-radius:10px;border:1px solid #9ca3af;background:#fff;color:#1f2937}
+button{margin-top:10px;text-align:left;cursor:pointer}
+button.main{background:#a61b1b;color:#fff;border:0;text-align:center;font-weight:600}
+button.right{background:#d1fae5;border-color:#047857}
+button.wrong{background:#fee2e2;border-color:#b91c1c}
+.bar{display:flex;justify-content:space-between;color:#4b5563}
+.card{background:#fff;border-radius:10px;padding:14px;margin-top:12px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+// Format: [topic, question, [CORRECT answer first, then wrong answers], explanation, policy and page]
+const Q = [
+// ----- A101.6 Fireground Operations -----
+["A101 Command","What is the second fire service incident priority?",["Incident Stabilization","Property Conservation","Societal Restoration","Life Safety"],"The order is Life Safety, Incident Stabilization, Property Conservation, Societal Restoration.","A101.6, p. 2"],
+["A101 Command","Pertaining to fire service incident priorities, life safety is the:",["First priority","Second priority","Third priority","Fourth priority"],"Life safety covers both emergency personnel and civilians.","A101.6, p. 2"],
+["A101 Command","When a full 360° hot lap is not practical, what is the minimum to observe?",["Three sides, including the fire location side","Two sides, including the address side","Three sides, including the utility meter side","One side, including the attack entry point"],"At least three sides, including the fire location side, should be observed.","A101.6, p. 6"],
+["A101 Command","Which item belongs to the Entry Report rather than the Initial Radio Report?",["Two-In/Two-Out compliance","Building description","Strategy being declared","Assumption of Command"],"The Entry Report covers entry location, heat, smoke/visibility and Two-In/Two-Out compliance.","A101.6, pp. 6-7"],
+["A101 Command","What does CAN stand for in a CAN Report?",["Conditions, Actions, Needs","Command, Assignment, Needs","Crew, Accountability, Number","Conditions, Air supply, Needs"],"Say \"No Needs\" if there are none.","A101.6, p. 8"],
+["A101 Command","Who shall NOT be in command of a multiple alarm incident?",["An Acting Battalion Chief","A Battalion Chief","A home jurisdiction Chief Officer","A Chief Officer above Battalion Chief"],"Multiple alarms require a Chief Officer, and an Acting Battalion Chief is specifically excluded.","A101.6, p. 5"],
+["A101 Command","Assignments given by SOG are effective for approximately what percent of incidents?",["90%","80%","95%","97%"],"Command gives incident-specific assignments for the remainder.","A101.6, p. 15"],
+["A101 Command","Which benchmark means forward progress is stopped, no more units are required, and there is no imminent danger to firefighters?",["Fire Under Control","Fire Knocked Down","Fire Extinguished","Salvage Complete"],"Extinguished requires overhaul/extension search to confirm it.","A101.6, p. 15"],
+["A101 Command","Which are major components within the Operations Section, established when Divisions/Groups exceed the span of control?",["Branches","Divisions","Groups","Sectors"],"Branches are used when the recommended span of control is exceeded.","A101.6, p. 24"],
+["A101 Command","What is the difference between a Division and a Group?",["Divisions are geographic; Groups are functional","Divisions are functional; Groups are geographic","Divisions work inside; Groups work outside only","Divisions have one company; Groups have several"],"NIMS uses Division for areas and Group for functions.","A101.6, pp. 24-25"],
+["A101 Command","How should the first basement level be designated?",["Subdivision 1","Division 0","Division Bravo","Basement Division 1"],"Subdivisions are numbered downward for each level below grade.","A101.6, p. 25"],
+["A101 Fire Attack","A ventilation-controlled fire state occurs when:",["Fire growth is limited by the available oxygen","The fire is in the decay stage","The fire is running out of fuel","Fire growth has increased from available oxygen"],"Opening a door or window adds oxygen and may lead to rapid fire progression.","A101.6, p. 1"],
+["A101 Fire Attack","How should the first arriving engine position?",["Completely past the attack entrance","Directly in front of the attack entrance","Just short of the front of the structure","At the hydrant closest to the structure"],"This shows additional sides and clears the front for aerial operations.","A101.6, p. 9"],
+["A101 Fire Attack","Is entry into a structure allowed during defensive operations?",["Yes, certain tactics such as VEIS and cut-off lines may require it","No, entry is never allowed in the defensive mode","No, because personnel must stay out of collapse zones","Yes, to bring large-flow handlines into large commercial structures"],"Defensive operations are primarily exterior, but certain tactics may require entry.","A101.6, p. 12"],
+["A101 Fire Attack","What are the primary tactical functions at a defensive fire?",["Exposure protection and water supply","Fire attack and backup","Rescue and evacuation","Cut-off line placement and salvage work"],"Other functions are assigned as needed.","A101.6, p. 13"],
+["A101 Fire Attack","Creating a flow path from the attack entry point out through the fire compartment is often most easily achieved with:",["Positive pressure ventilation (PPV)","Natural ventilation","Vertical ventilation","Hydraulic ventilation"],"The entry point is the higher-pressure side of the flow path.","A101.6, p. 16"],
+["A101 Fire Attack","Which technique is recommended for a blitz attack?",["A straight or solid stream toward the ceiling","A fog stream toward the center of the fire room","A solid stream moved rapidly in a circular pattern","A power cone stream directed through the window"],"Fog and rapid circular patterns can push heat and smoke into the interior.","A101.6, p. 17"],
+["A101 Fire Attack","In which situation IS a blitz attack appropriate?",["No imminent rescue, and too few resources for two-in/two-out","An incipient fire can be attacked safely from inside","It would negatively impact the rescue of a victim","The location of the fire is unknown"],"The other three are times a blitz attack may not be appropriate.","A101.6, p. 18"],
+["A101 Fire Attack","If a fog stream is used for a combination attack, its angle should be:",["Less than 30°","Exactly 45°","At least 60°","Wider than 90°"],"The stream must reach the seat of the fire and still convert to steam.","A101.6, p. 19"],
+["A101 Fire Attack","When should an indirect fog attack be used?",["When no one is present in the compartment","When victims are known to be in the compartment","When the fire is in a large, open compartment","When stream reach is the primary consideration"],"Steam expansion can create extreme heat for anyone inside.","A101.6, pp. 18-19"],
+["A101 Truck Work","Who is responsible for salvage?",["Inside and Outside Truck","Inside Truck only","Outside Truck only","Fire Attack"],"Inside Truck covers the fire area. Outside Truck covers outside the fire area.","A101.6, pp. 20-21"],
+["A101 Truck Work","Who should complete the secondary search?",["A company other than the one that did the primary","The same company that did the primary search","The RIC team, once the fire has been knocked down","The Rescue, or the first arriving aerial apparatus"],"It is a more thorough search by a different company.","A101.6, p. 15"],
+["A101 Truck Work","How should ground ladders be positioned at windows for firefighter egress?",["60° angle, tips just above the windowsill","75° angle, tips just above the windowsill","60° angle, tips even with the top of the window","75° angle, tips just below the windowsill"],"This allows the quickest and easiest exit.","A101.6, p. 20"],
+["A101 Water Supply","Where should engines Level 1 Stage?",["At hydrants close to the scene","At the Command Post, near the scene","At the nearest major intersection","At a centralized staging location"],"A centralized location describes Level 2 Staging.","A101.6, p. 3"],
+["A101 Water Supply","A 30 ft x 40 ft building has two fully involved floors and no exposures. What is the fire flow?",["800 GPM","400 GPM","600 GPM","1,200 GPM"],"30 x 40 = 1,200. Divided by 3 = 400. Times 2 floors = 800 GPM.","A101.6, p. 22"],
+["A101 Water Supply","How much of the calculated fire flow is added for each exposure?",["25%","10%","33%","50%"],"This includes the exposed floor above that is not involved.","A101.6, p. 22"],
+["A101 Water Supply","Under the 1000/1000 Rule, when should a pumping apparatus be at the hydrant?",["When flow is 1000+ GPM or distance is 1000+ feet","Only when flow is 1000 GPM and distance is 1000 feet","Only when two or more master streams are operating","When flow is under 1000 GPM or distance under 1000 feet"],"Either condition triggers the rule.","A101.6, p. 22"],
+["A101 Water Supply","What is the minimum number of water sources to consider when there is evidence of fire on arrival?",["Two","One","Three","Four"],"Hydrants, apparatus tanks and static sources all count.","A101.6, p.
